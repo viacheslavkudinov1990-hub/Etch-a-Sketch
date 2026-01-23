@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <link rel="stylesheet" href="./style.css">
+        <title>Etch-a-Sketch</title>
+    </head>
+    <h1>Etch-a-Sketc</h1>
+    <p>Please, push the button to select the grid size</p>
+    <button id="gridSize" type="button">GRID SIZE</button>
+    <div class="container">
+    </div>
+    <script>
+        const divConteiner = document.querySelector(".container");
+        const gridButton = document.querySelector("#gridSize");
+
+        gridButton.addEventListener("click", (event) => {
+            while (divConteiner.firstChild) {
+                divConteiner.removeChild(divConteiner.firstChild);
+            }
+            let gridSize = parseInt(prompt("Please, select the grid size"));
+            if (gridSize > 20) {
+                alert("20 is a maximum size of the grid!");
+                gridSize = parseInt(prompt("Please, select the grid size"));
+            }else {
+                createGrid(gridSize);
+            }
+
+        })
+        divConteiner.addEventListener("mouseover", (event) => {
+            let target = event.target;
+            if(target.id === "element"){
+                target.style.backgroundColor = randomColor();
+                console.log(randomColor());
+            };
+        })
+
+
+
+        function createGrid (size){
+            let flexBasis = (10/size)*10;
+            let totalElementsInGrid = size*size;
+            let style = "border: solid 1px blue; flex-basis: "+flexBasis+"%;"
+            for (i = 0; i < totalElementsInGrid; i++) {
+                let newDiw = document.createElement("div");
+                newDiw.setAttribute("id", "element");
+                newDiw.setAttribute("style", style);
+                divConteiner.appendChild(newDiw);
+            }
+        };
+        function randomColor(){
+            let r = Math.floor(Math.random()*256);
+            let g = Math.floor(Math.random()*256);
+            let b = Math.floor(Math.random()*256);
+            let color = `rgb(${r}, ${g}, ${b})`
+            return color;
+        }
+
+    </script>
+</html>
