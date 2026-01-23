@@ -31,8 +31,16 @@
             let target = event.target;
             if(target.id === "element"){
                 target.style.backgroundColor = randomColor();
-                console.log(randomColor());
+                let style = window.getComputedStyle(target);
+                let opacityElement = style.getPropertyValue("opacity");
+                if(opacityElement >0) {
+                    target.style.opacity = opacityElement-0.1;
+                }
             };
+        })
+
+        divContainer.addEventListener("mousemove", (event) => {
+        
         })
 
 
@@ -40,7 +48,7 @@
         function createGrid (size){
             let flexBasis = (10/size)*10;
             let totalElementsInGrid = size*size;
-            let style = "border: solid 1px blue; flex-basis: "+flexBasis+"%;"
+            let style = "border: solid 1px blue; flex-basis: "+flexBasis+"%; opacity: 1;"
             for (i = 0; i < totalElementsInGrid; i++) {
                 let newDiw = document.createElement("div");
                 newDiw.setAttribute("id", "element");
